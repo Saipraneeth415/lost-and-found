@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lost & Found — Portal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <main class="container">
+    <!-- Left: Form -->
+    <section class="card">
+      <header class="header">
+        <div class="logo">Lf</div>
+        <div>
+          <h1 class="title">Lost & Found</h1>
+          <p class="subtitle">Add items, upload an optional photo, mark as resolved.</p>
+        </div>
+      </header>
+
+      <form id="addForm" class="form" novalidate>
+        <div class="row">
+          <label class="field">
+            <span>Type</span>
+            <select id="type">
+              <option value="lost">Lost</option>
+              <option value="found">Found</option>
+            </select>
+          </label>
+          <label class="field grow">
+            <span>Title</span>
+            <input id="title" type="text" placeholder="e.g. Black wallet" required />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Description</span>
+          <textarea id="description" placeholder="Where/when, special marks..."></textarea>
+        </label>
+
+        <label class="field">
+          <span>Contact</span>
+          <input id="contact" type="text" placeholder="email or phone" required />
+        </label>
+
+        <div class="upload">
+          <input id="image" type="file" accept="image/*" />
+          <button type="button" id="pickFile" class="btn ghost">Upload photo</button>
+          <span id="fileName" class="muted">No file chosen</span>
+        </div>
+
+        <div class="actions">
+          <!-- New explicit Add button with id -->
+          <button class="btn" id="btnAdd" type="submit">Add item</button>
+          <button class="btn ghost" type="button" id="resetBtn">Reset</button>
+          <span id="status" class="muted" role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- Right: List -->
+    <section class="card">
+      <div class="list-top">
+        <div>
+          <h2 class="h2">Reported Items</h2>
+          <div class="muted">Recent posts from the community</div>
+        </div>
+        <div class="controls">
+          <label class="pill">
+            <input id="onlyUnresolved" type="checkbox" /> Unresolved
+          </label>
+          <select id="filterType" class="pill">
+            <option value="all">All</option>
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+          </select>
+          <button id="refreshBtn" class="btn ghost" type="button">Refresh</button>
+        </div>
+      </div>
+      <div id="itemsGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <div id="toasts" class="toasts"></div>
+  <script src="app.js"></script>
+</body>
+</html>
